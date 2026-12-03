@@ -1,0 +1,55 @@
+/* appearance.css — theme, header, menu and footer layouts chosen in the admin panel.
+   Driven by <html data-theme|data-header|data-menu|data-footer> set by js/appearance.js.
+   Load it LAST on every public page. PSU Classic = the defaults in variables.css. */
+
+/* ---------- Modern Light ---------- */
+html[data-theme="light"] {
+  --background: #FFFFFF; --primary-tint: color-mix(in srgb, var(--primary) 7%, #fff); --border: #E5E7EB;
+}
+html[data-theme="light"] .site-nav { background: var(--surface); color: var(--primary-dark); border-block: 1px solid var(--border); }
+html[data-theme="light"] .site-nav__link, html[data-theme="light"] .site-nav__toggle { color: var(--primary-dark); }
+html[data-theme="light"] .site-nav__link:hover, html[data-theme="light"] .site-nav__link.is-active,
+html[data-theme="light"] .has-dropdown:hover > .site-nav__link { color: var(--primary); box-shadow: inset 0 -3px 0 var(--accent); }
+html[data-theme="light"] .site-search { background: var(--primary-tint); }
+
+/* ---------- Campus Dark ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0B1220; --surface: #111A2E; --text: #E5E9F0; --text-muted: #9AA7BD; --border: #25324A;
+  --primary-tint: #16213A; --gray-strip: #0F1830; --bar-dark: #060B16;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow-md: 0 8px 24px rgba(0,0,0,.5);
+}
+/* prose links only (zero specificity so component colors always win) */
+:where(html[data-theme="dark"] main p a, html[data-theme="dark"] main li a, html[data-theme="dark"] .breadcrumb a, html[data-theme="dark"] .page-breadcrumb a) { color: #8FB4F5; }
+html[data-theme="dark"] .brand, html[data-theme="dark"] .brand__abbr, html[data-theme="dark"] .brand__name { color: #8FB4F5; }
+html[data-theme="dark"] .brand__tag, html[data-theme="dark"] .page-title, html[data-theme="dark"] .page-hero-title,
+html[data-theme="dark"] .t-page-title { color: #E5E9F0; }
+html[data-theme="dark"] .dropdown a { color: var(--text); }
+html[data-theme="dark"] .footer-gov a, html[data-theme="dark"] .footer-gov { color: var(--text-muted); }
+html[data-theme="dark"] .footer-gov__title { color: var(--text); }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { background: var(--surface); color: var(--text); border-color: var(--border); }
+
+/* ---------- Menu layout: compact hides Academics ---------- */
+html[data-menu="compact"] .site-nav__list > .nav-academics { display: none; }
+
+/* ---------- Header layout: logo left, menu right (desktop only) ---------- */
+@media (min-width: 901px) {
+  html[data-header="logo-left"] .site-header { display: flex; align-items: center; background: linear-gradient(100deg, var(--primary-dark), var(--primary)); }
+  html[data-header="logo-left"] .site-header__brand { justify-content: flex-start; padding: 12px var(--gutter); }
+  html[data-header="logo-left"] .brand, html[data-header="logo-left"] .brand__abbr, html[data-header="logo-left"] .brand__name,
+  html[data-header="logo-left"] .brand__tag { color: #fff; }
+  html[data-header="logo-left"] .site-nav { position: static; flex: 1; background: transparent; border: 0; }
+  html[data-header="logo-left"] .site-nav__inner { justify-content: flex-end; padding-left: 0; }
+  html[data-header="logo-left"] .site-nav__link { color: #fff; box-shadow: none; }
+  html[data-header="logo-left"] .site-nav__link:hover, html[data-header="logo-left"] .site-nav__link.is-active { color: var(--accent); box-shadow: none; }
+  html[data-header="logo-left"] .site-search { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; }
+  html[data-header="logo-left"] .skip-link { position: absolute; }
+}
+
+/* ---------- Footer layout ---------- */
+@media (min-width: 901px) {
+  html[data-footer="two-columns"] .footer-main__inner { grid-template-columns: 1.4fr 1fr; }
+  html[data-footer="two-columns"] .footer-about { grid-row: span 2; }
+  html[data-footer="simple"] .footer-main__inner { grid-template-columns: 1fr; max-width: 760px; }
+  html[data-footer="simple"] .footer-links { columns: 2; column-gap: var(--sp-5); }
+}
