@@ -166,7 +166,7 @@
       if (!resourceId) return Promise.resolve(null);
       var path = media
         ? '/media/' + encodeURIComponent(resourceId) + '/metadata'
-        : '/documents/' + encodeURIComponent(resourceId);
+        : '/documents/' + encodeURIComponent(resourceId) + '/metadata';
       return api.get(path).then(function (record) {
         titleInput.value = record.title || record.fileName || '';
         description.value = record.description || '';
